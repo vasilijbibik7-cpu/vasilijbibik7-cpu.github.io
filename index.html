@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FenrirHunger — поддержать канал</title>
+<meta name="description" content="Поддержать канал FenrirHunger криптовалютой: Bitcoin, Monero, Ethereum, Lightning. Support the channel with crypto.">
+<meta name="theme-color" content="#060a13">
+<meta property="og:title" content="FenrirHunger — Support the channel">
+<meta property="og:description" content="Crypto donations: Bitcoin · Monero · Ethereum · Lightning">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/326037018?v=4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a13'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%90%BA%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#060a13; --card:#0c1322; --text:#e9eefb; --muted:#8b96b3;
+    --line:rgba(139,150,179,.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -5%, rgba(99,102,241,.18), transparent 60%),
+      radial-gradient(800px 500px at 90% 0%, rgba(34,211,238,.10), transparent 55%),
+      radial-gradient(700px 600px at 50% 110%, rgba(168,85,247,.10), transparent 60%),
+      var(--bg);
+    color:var(--text); min-height:100vh; line-height:1.5;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:48px 20px 40px; position:relative}
+
+  /* language toggle */
+  .lang{position:absolute; top:18px; right:20px; display:flex; gap:4px;
+    background:rgba(139,150,179,.10); border:1px solid var(--line); border-radius:999px; padding:4px}
+  .lang button{border:0; background:transparent; color:var(--muted); font:600 13px/1 inherit;
+    padding:7px 13px; border-radius:999px; cursor:pointer; letter-spacing:.4px}
+  .lang button.on{background:linear-gradient(135deg,#6366f1,#22d3ee); color:#04070d}
+
+  /* header */
+  header{text-align:center; margin-bottom:34px}
+  .avatar{width:84px; height:84px; border-radius:50%; padding:3px; margin:0 auto 16px;
+    background:conic-gradient(from 210deg,#22d3ee,#6366f1,#a855f7,#22d3ee);
+    box-shadow:0 0 34px rgba(99,102,241,.45)}
+  .avatar img{width:100%; height:100%; border-radius:50%; display:block; border:3px solid var(--bg)}
+  h1{font-size:clamp(26px,5vw,36px); font-weight:800; letter-spacing:.3px;
+    background:linear-gradient(90deg,#22d3ee,#818cf8,#c084fc);
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .sub{color:var(--text); font-size:17px; margin-top:6px; font-weight:600}
+  .hint{color:var(--muted); font-size:14px; margin-top:6px}
+
+  /* grid & cards */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  @media (max-width:680px){ .grid{grid-template-columns:1fr} .wrap{padding-top:64px} }
+  .card{
+    --ac:#22d3ee;
+    background:linear-gradient(165deg, rgba(255,255,255,.045), rgba(255,255,255,0) 40%), var(--card);
+    border:1px solid var(--line); border-radius:18px; padding:22px;
+    display:flex; flex-direction:column; gap:14px;
+    transition:border-color .25s, box-shadow .25s, transform .25s;
+  }
+  .card:hover{border-color:var(--ac); box-shadow:0 0 28px -6px var(--ac); transform:translateY(-2px)}
+  .head{display:flex; align-items:center; gap:12px}
+  .head svg{width:42px; height:42px; flex:none; filter:drop-shadow(0 0 10px var(--ac))}
+  .name{font-size:19px; font-weight:700}
+  .net{color:var(--muted); font-size:12.5px; margin-top:1px}
+  .tick{margin-left:auto; font:700 12px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
+    color:var(--ac); border:1px solid var(--ac); border-radius:8px; padding:5px 8px; opacity:.9}
+
+  .qr{align-self:center; background:#fff; border-radius:14px; padding:11px;
+    box-shadow:0 0 0 1px var(--line), 0 6px 22px -8px rgba(0,0,0,.7)}
+  .qr svg{display:block; width:150px; height:150px}
+  .scan{align-self:center; color:var(--muted); font-size:12.5px; margin-top:-6px}
+
+  .addr{
+    font:12.5px/1.55 ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,Menlo,monospace;
+    word-break:break-all; background:rgba(0,0,0,.38); border:1px solid var(--line);
+    border-radius:10px; padding:11px 12px; cursor:pointer; color:#cdd7ef;
+  }
+  .addr:hover{border-color:var(--ac)}
+  .copy{
+    border:0; border-radius:10px; padding:12px; cursor:pointer;
+    font:700 14.5px/1 inherit; color:#04070d; background:var(--ac);
+    transition:filter .15s, transform .1s;
+  }
+  .copy:hover{filter:brightness(1.12)}
+  .copy:active{transform:scale(.98)}
+  .copy.done{background:#34d399}
+  .open{align-self:center; color:var(--muted); font-size:13px; text-decoration:none;
+    border-bottom:1px dashed var(--muted); padding-bottom:1px}
+  .open:hover{color:var(--ac); border-color:var(--ac)}
+
+  /* footer */
+  footer{margin-top:30px; text-align:center; color:var(--muted); font-size:13px}
+  footer .warn{background:rgba(250,204,21,.07); border:1px solid rgba(250,204,21,.25);
+    border-radius:12px; padding:12px 16px; color:#d9c98a; max-width:640px; margin:0 auto 14px}
+  footer p{margin:4px 0}
+
+  /* toast */
+  #toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px);
+    background:#101a2e; border:1px solid #34d399; color:#a7f3d0; border-radius:999px;
+    padding:10px 20px; font-size:14px; font-weight:600; opacity:0; pointer-events:none;
+    transition:opacity .25s, transform .25s; box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lang" role="group" aria-label="Language">
+    <button id="lang-ru" onclick="setLang('ru')">RU</button>
+    <button id="lang-en" onclick="setLang('en')">EN</button>
+  </div>
+
+  <header>
+    <div class="avatar"><img src="data:image/png;base64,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}" alt="FenrirHunger"></div>
+    <h1>FenrirHunger</h1>
+    <p class="sub" data-i18n="sub"></p>
+    <p class="hint" data-i18n="hint"></p>
+  </header>
+
+  <main class="grid">
+
+    <!-- Ethereum -->
+    <section class="card" style="--ac:#7b93f5">
+      <div class="head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#627eea"/><path d="M16 4l7 11.2-7 4.2-7-4.2z" fill="#fff" opacity=".92"/><path d="M16 21l7-4.3L16 28l-7-11.3z" fill="#fff" opacity=".7"/></svg>
+        <div><div class="name">Ethereum</div><div class="net" data-i18n="net_eth"></div></div>
+        <span class="tick">ETH</span>
+      </div>
+      <div class="qr" role="img" aria-label="Ethereum QR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM8 0h2v1h-2zM13 0h1v1h-1zM16 0h3v1h-3zM21 0h3v1h-3zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h4v1h-4zM16 1h1v1h-1zM18 1h3v1h-3zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM12 2h4v1h-4zM19 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h3v1h-3zM14 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h2v1h-2zM15 4h3v1h-3zM21 4h2v1h-2zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h8v1h-8zM19 5h1v1h-1zM21 5h4v1h-4zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM9 7h1v1h-1zM12 7h2v1h-2zM15 7h2v1h-2zM18 7h1v1h-1zM22 7h2v1h-2zM0 8h1v1h-1zM3 8h6v1h-6zM14 8h1v1h-1zM16 8h3v1h-3zM20 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM30 8h3v1h-3zM1 9h1v1h-1zM9 9h2v1h-2zM12 9h4v1h-4zM17 9h1v1h-1zM19 9h2v1h-2zM23 9h2v1h-2zM27 9h4v1h-4zM0 10h2v1h-2zM3 10h1v1h-1zM6 10h2v1h-2zM9 10h2v1h-2zM12 10h2v1h-2zM15 10h1v1h-1zM20 10h4v1h-4zM25 10h2v1h-2zM29 10h4v1h-4zM0 11h1v1h-1zM3 11h2v1h-2zM7 11h2v1h-2zM10 11h1v1h-1zM12 11h2v1h-2zM15 11h1v1h-1zM18 11h2v1h-2zM24 11h1v1h-1zM27 11h2v1h-2zM30 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM11 12h3v1h-3zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h2v1h-2zM22 12h2v1h-2zM25 12h2v1h-2zM29 12h1v1h-1zM32 12h1v1h-1zM0 13h2v1h-2zM5 13h1v1h-1zM8 13h1v1h-1zM12 13h3v1h-3zM18 13h3v1h-3zM22 13h3v1h-3zM29 13h2v1h-2zM3 14h1v1h-1zM6 14h4v1h-4zM15 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM0 15h3v1h-3zM4 15h1v1h-1zM7 15h2v1h-2zM12 15h1v1h-1zM16 15h1v1h-1zM23 15h4v1h-4zM29 15h4v1h-4zM0 16h1v1h-1zM4 16h3v1h-3zM9 16h1v1h-1zM12 16h1v1h-1zM15 16h2v1h-2zM18 16h1v1h-1zM21 16h3v1h-3zM26 16h1v1h-1zM28 16h2v1h-2zM31 16h2v1h-2zM0 17h1v1h-1zM2 17h4v1h-4zM8 17h1v1h-1zM10 17h2v1h-2zM13 17h5v1h-5zM19 17h1v1h-1zM22 17h1v1h-1zM24 17h6v1h-6zM31 17h2v1h-2zM2 18h2v1h-2zM6 18h2v1h-2zM11 18h2v1h-2zM14 18h2v1h-2zM17 18h3v1h-3zM23 18h2v1h-2zM26 18h1v1h-1zM28 18h5v1h-5zM0 19h3v1h-3zM7 19h1v1h-1zM10 19h1v1h-1zM12 19h2v1h-2zM15 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM29 19h4v1h-4zM0 20h3v1h-3zM5 20h3v1h-3zM9 20h1v1h-1zM13 20h4v1h-4zM18 20h2v1h-2zM22 20h2v1h-2zM31 20h1v1h-1zM0 21h2v1h-2zM7 21h3v1h-3zM11 21h3v1h-3zM17 21h1v1h-1zM19 21h1v1h-1zM23 21h2v1h-2zM28 21h3v1h-3zM0 22h1v1h-1zM2 22h1v1h-1zM6 22h1v1h-1zM8 22h4v1h-4zM14 22h1v1h-1zM17 22h2v1h-2zM21 22h1v1h-1zM23 22h2v1h-2zM27 22h2v1h-2zM30 22h3v1h-3zM0 23h1v1h-1zM2 23h4v1h-4zM7 23h2v1h-2zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h2v1h-2zM23 23h2v1h-2zM26 23h3v1h-3zM30 23h3v1h-3zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM18 24h2v1h-2zM24 24h9v1h-9zM8 25h1v1h-1zM10 25h4v1h-4zM15 25h3v1h-3zM20 25h2v1h-2zM23 25h2v1h-2zM28 25h3v1h-3zM0 26h7v1h-7zM8 26h4v1h-4zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h6v1h-6zM26 26h1v1h-1zM28 26h4v1h-4zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h2v1h-2zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h3v1h-3zM20 27h1v1h-1zM23 27h2v1h-2zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h4v1h-4zM13 28h2v1h-2zM16 28h2v1h-2zM20 28h1v1h-1zM23 28h6v1h-6zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM11 29h2v1h-2zM14 29h1v1h-1zM16 29h3v1h-3zM20 29h1v1h-1zM23 29h2v1h-2zM29 29h4v1h-4zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM9 30h2v1h-2zM12 30h4v1h-4zM17 30h1v1h-1zM19 30h3v1h-3zM23 30h2v1h-2zM28 30h2v1h-2zM31 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM11 31h1v1h-1zM18 31h1v1h-1zM23 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM30 31h3v1h-3zM0 32h7v1h-7zM8 32h8v1h-8zM17 32h4v1h-4zM22 32h1v1h-1zM24 32h2v1h-2zM27 32h3v1h-3z" fill="#0b1020"/></svg></div>
+      <div class="scan" data-i18n="scan"></div>
+      <div class="addr" id="addr-eth" onclick="copyAddr('eth')" title="Copy">0x37C7Ad1720d7849c6e7c04deB6947d82615696Ad</div>
+      <button class="copy" id="btn-eth" onclick="copyAddr('eth')" data-i18n="copy"></button>
+      <a class="open" href="ethereum:0x37C7Ad1720d7849c6e7c04deB6947d82615696Ad" data-i18n="open"></a>
+    </section>
+
+    <!-- Monero -->
+    <section class="card" style="--ac:#ff8a3d">
+      <div class="head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ff6600"/><path d="M7 22V10l9 9 9-9v12h-4v-4.5l-5 5-5-5V22z" fill="#fff"/></svg>
+        <div><div class="name">Monero</div><div class="net" data-i18n="net_xmr"></div></div>
+        <span class="tick">XMR</span>
+      </div>
+      <div class="qr" role="img" aria-label="Monero QR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM9 0h8v1h-8zM23 0h3v1h-3zM27 0h1v1h-1zM30 0h1v1h-1zM34 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM16 1h2v1h-2zM19 1h7v1h-7zM27 1h1v1h-1zM30 1h3v1h-3zM34 1h1v1h-1zM40 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM12 2h2v1h-2zM15 2h1v1h-1zM19 2h1v1h-1zM23 2h1v1h-1zM26 2h3v1h-3zM31 2h1v1h-1zM34 2h1v1h-1zM36 2h3v1h-3zM40 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM14 3h1v1h-1zM16 3h2v1h-2zM19 3h1v1h-1zM22 3h3v1h-3zM26 3h1v1h-1zM28 3h4v1h-4zM34 3h1v1h-1zM36 3h3v1h-3zM40 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h3v1h-3zM15 4h1v1h-1zM19 4h1v1h-1zM29 4h2v1h-2zM34 4h1v1h-1zM36 4h3v1h-3zM40 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h3v1h-3zM14 5h7v1h-7zM22 5h8v1h-8zM31 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h7v1h-7zM10 7h2v1h-2zM13 7h2v1h-2zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h2v1h-2zM32 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM17 8h1v1h-1zM20 8h2v1h-2zM24 8h2v1h-2zM29 8h2v1h-2zM36 8h1v1h-1zM39 8h1v1h-1zM2 9h3v1h-3zM8 9h1v1h-1zM12 9h1v1h-1zM15 9h2v1h-2zM19 9h3v1h-3zM23 9h3v1h-3zM27 9h4v1h-4zM33 9h1v1h-1zM38 9h3v1h-3zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM17 10h1v1h-1zM25 10h2v1h-2zM28 10h2v1h-2zM32 10h1v1h-1zM37 10h4v1h-4zM0 11h1v1h-1zM2 11h2v1h-2zM5 11h1v1h-1zM8 11h2v1h-2zM15 11h5v1h-5zM21 11h2v1h-2zM24 11h2v1h-2zM29 11h3v1h-3zM36 11h1v1h-1zM2 12h2v1h-2zM5 12h2v1h-2zM9 12h1v1h-1zM13 12h1v1h-1zM19 12h4v1h-4zM24 12h3v1h-3zM31 12h4v1h-4zM40 12h1v1h-1zM0 13h1v1h-1zM4 13h1v1h-1zM7 13h3v1h-3zM11 13h1v1h-1zM13 13h1v1h-1zM16 13h2v1h-2zM19 13h8v1h-8zM28 13h2v1h-2zM32 13h2v1h-2zM37 13h1v1h-1zM39 13h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM5 14h3v1h-3zM9 14h2v1h-2zM14 14h2v1h-2zM19 14h4v1h-4zM24 14h3v1h-3zM34 14h1v1h-1zM36 14h2v1h-2zM39 14h2v1h-2zM3 15h2v1h-2zM9 15h1v1h-1zM12 15h3v1h-3zM17 15h2v1h-2zM20 15h4v1h-4zM25 15h10v1h-10zM39 15h2v1h-2zM1 16h3v1h-3zM6 16h4v1h-4zM11 16h6v1h-6zM19 16h1v1h-1zM21 16h1v1h-1zM28 16h2v1h-2zM32 16h4v1h-4zM37 16h2v1h-2zM0 17h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM9 17h3v1h-3zM14 17h1v1h-1zM16 17h1v1h-1zM21 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM31 17h4v1h-4zM37 17h1v1h-1zM40 17h1v1h-1zM1 18h4v1h-4zM6 18h1v1h-1zM8 18h1v1h-1zM12 18h6v1h-6zM20 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM30 18h1v1h-1zM32 18h2v1h-2zM35 18h3v1h-3zM40 18h1v1h-1zM1 19h1v1h-1zM4 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM19 19h4v1h-4zM25 19h3v1h-3zM29 19h1v1h-1zM39 19h1v1h-1zM1 20h2v1h-2zM6 20h1v1h-1zM8 20h1v1h-1zM12 20h3v1h-3zM16 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM25 20h3v1h-3zM29 20h1v1h-1zM33 20h3v1h-3zM38 20h2v1h-2zM0 21h2v1h-2zM3 21h2v1h-2zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h3v1h-3zM15 21h1v1h-1zM20 21h2v1h-2zM25 21h2v1h-2zM29 21h1v1h-1zM32 21h4v1h-4zM37 21h1v1h-1zM39 21h2v1h-2zM0 22h3v1h-3zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h4v1h-4zM13 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM28 22h1v1h-1zM33 22h1v1h-1zM35 22h2v1h-2zM39 22h2v1h-2zM0 23h3v1h-3zM5 23h1v1h-1zM7 23h2v1h-2zM12 23h1v1h-1zM15 23h1v1h-1zM17 23h3v1h-3zM21 23h2v1h-2zM25 23h2v1h-2zM29 23h1v1h-1zM32 23h3v1h-3zM37 23h1v1h-1zM39 23h2v1h-2zM0 24h1v1h-1zM5 24h2v1h-2zM8 24h8v1h-8zM19 24h1v1h-1zM29 24h1v1h-1zM33 24h2v1h-2zM37 24h1v1h-1zM39 24h2v1h-2zM0 25h6v1h-6zM7 25h3v1h-3zM11 25h2v1h-2zM16 25h10v1h-10zM27 25h4v1h-4zM34 25h1v1h-1zM38 25h3v1h-3zM1 26h2v1h-2zM6 26h5v1h-5zM12 26h2v1h-2zM15 26h1v1h-1zM18 26h1v1h-1zM20 26h2v1h-2zM24 26h1v1h-1zM28 26h3v1h-3zM32 26h1v1h-1zM34 26h1v1h-1zM37 26h1v1h-1zM39 26h2v1h-2zM0 27h3v1h-3zM5 27h1v1h-1zM7 27h2v1h-2zM10 27h1v1h-1zM13 27h2v1h-2zM16 27h7v1h-7zM24 27h2v1h-2zM29 27h2v1h-2zM34 27h3v1h-3zM1 28h2v1h-2zM4 28h1v1h-1zM6 28h4v1h-4zM11 28h6v1h-6zM20 28h3v1h-3zM31 28h6v1h-6zM39 28h1v1h-1zM1 29h2v1h-2zM4 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM15 29h5v1h-5zM21 29h5v1h-5zM32 29h1v1h-1zM34 29h1v1h-1zM0 30h1v1h-1zM6 30h2v1h-2zM9 30h2v1h-2zM12 30h2v1h-2zM17 30h2v1h-2zM21 30h1v1h-1zM24 30h1v1h-1zM28 30h2v1h-2zM32 30h2v1h-2zM35 30h3v1h-3zM39 30h2v1h-2zM1 31h1v1h-1zM3 31h1v1h-1zM5 31h1v1h-1zM7 31h1v1h-1zM11 31h1v1h-1zM13 31h2v1h-2zM16 31h3v1h-3zM21 31h1v1h-1zM25 31h2v1h-2zM29 31h4v1h-4zM34 31h1v1h-1zM39 31h1v1h-1zM0 32h1v1h-1zM2 32h2v1h-2zM6 32h1v1h-1zM9 32h1v1h-1zM11 32h2v1h-2zM14 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM32 32h5v1h-5zM39 32h2v1h-2zM8 33h1v1h-1zM11 33h1v1h-1zM13 33h3v1h-3zM17 33h1v1h-1zM19 33h2v1h-2zM24 33h1v1h-1zM26 33h3v1h-3zM30 33h1v1h-1zM32 33h1v1h-1zM36 33h1v1h-1zM39 33h1v1h-1zM0 34h7v1h-7zM15 34h2v1h-2zM18 34h1v1h-1zM20 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM26 34h1v1h-1zM28 34h5v1h-5zM34 34h1v1h-1zM36 34h1v1h-1zM39 34h2v1h-2zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h2v1h-2zM12 35h1v1h-1zM15 35h1v1h-1zM17 35h6v1h-6zM24 35h3v1h-3zM29 35h1v1h-1zM31 35h2v1h-2zM36 35h1v1h-1zM39 35h2v1h-2zM0 36h1v1h-1zM2 36h3v1h-3zM6 36h1v1h-1zM8 36h1v1h-1zM11 36h1v1h-1zM15 36h1v1h-1zM18 36h1v1h-1zM20 36h2v1h-2zM25 36h1v1h-1zM27 36h3v1h-3zM32 36h5v1h-5zM38 36h1v1h-1zM40 36h1v1h-1zM0 37h1v1h-1zM2 37h3v1h-3zM6 37h1v1h-1zM9 37h1v1h-1zM12 37h1v1h-1zM14 37h1v1h-1zM16 37h1v1h-1zM18 37h1v1h-1zM20 37h2v1h-2zM23 37h2v1h-2zM26 37h3v1h-3zM30 37h4v1h-4zM35 37h3v1h-3zM39 37h2v1h-2zM0 38h1v1h-1zM2 38h3v1h-3zM6 38h1v1h-1zM8 38h3v1h-3zM12 38h1v1h-1zM14 38h1v1h-1zM16 38h1v1h-1zM18 38h1v1h-1zM20 38h2v1h-2zM25 38h2v1h-2zM28 38h1v1h-1zM30 38h1v1h-1zM32 38h2v1h-2zM35 38h3v1h-3zM39 38h2v1h-2zM0 39h1v1h-1zM6 39h1v1h-1zM9 39h2v1h-2zM13 39h4v1h-4zM18 39h4v1h-4zM23 39h4v1h-4zM28 39h2v1h-2zM32 39h2v1h-2zM35 39h2v1h-2zM39 39h1v1h-1zM0 40h7v1h-7zM8 40h1v1h-1zM10 40h1v1h-1zM15 40h1v1h-1zM17 40h2v1h-2zM21 40h5v1h-5zM27 40h2v1h-2zM32 40h4v1h-4zM37 40h4v1h-4z" fill="#0b1020"/></svg></div>
+      <div class="scan" data-i18n="scan"></div>
+      <div class="addr" id="addr-xmr" onclick="copyAddr('xmr')" title="Copy">894xBRTgKfWFaV4YDiRL3WeTma7vGCNB1R4MS1U74hqoATZCFJnNr2GEoZYjsUvzw3fdT7UCmab3U9CtegHjz5xy9zPEuik</div>
+      <button class="copy" id="btn-xmr" onclick="copyAddr('xmr')" data-i18n="copy"></button>
+      <a class="open" href="monero:894xBRTgKfWFaV4YDiRL3WeTma7vGCNB1R4MS1U74hqoATZCFJnNr2GEoZYjsUvzw3fdT7UCmab3U9CtegHjz5xy9zPEuik" data-i18n="open"></a>
+    </section>
+
+    <!-- Bitcoin -->
+    <section class="card" style="--ac:#f7931a">
+      <div class="head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#f7931a"/><text x="16" y="23" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff" font-family="Arial,sans-serif">&#8383;</text></svg>
+        <div><div class="name">Bitcoin</div><div class="net" data-i18n="net_btc"></div></div>
+        <span class="tick">BTC</span>
+      </div>
+      <div class="qr" role="img" aria-label="Bitcoin QR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM9 0h2v1h-2zM13 0h2v1h-2zM16 0h2v1h-2zM19 0h1v1h-1zM21 0h4v1h-4zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h5v1h-5zM17 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h2v1h-2zM17 2h2v1h-2zM20 2h2v1h-2zM23 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h1v1h-1zM15 4h1v1h-1zM17 4h2v1h-2zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h6v1h-6zM15 5h2v1h-2zM18 5h1v1h-1zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM15 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h2v1h-2zM12 8h6v1h-6zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h5v1h-5zM0 9h1v1h-1zM3 9h2v1h-2zM7 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM18 9h2v1h-2zM21 9h3v1h-3zM25 9h3v1h-3zM31 9h2v1h-2zM0 10h4v1h-4zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM15 10h2v1h-2zM18 10h1v1h-1zM21 10h1v1h-1zM26 10h6v1h-6zM3 11h3v1h-3zM8 11h2v1h-2zM12 11h1v1h-1zM14 11h3v1h-3zM20 11h3v1h-3zM24 11h1v1h-1zM28 11h3v1h-3zM32 11h1v1h-1zM3 12h4v1h-4zM9 12h4v1h-4zM15 12h1v1h-1zM18 12h1v1h-1zM22 12h1v1h-1zM25 12h1v1h-1zM28 12h2v1h-2zM31 12h1v1h-1zM1 13h3v1h-3zM7 13h2v1h-2zM12 13h1v1h-1zM14 13h3v1h-3zM20 13h2v1h-2zM23 13h2v1h-2zM26 13h2v1h-2zM30 13h1v1h-1zM32 13h1v1h-1zM0 14h1v1h-1zM3 14h5v1h-5zM9 14h1v1h-1zM11 14h1v1h-1zM17 14h3v1h-3zM21 14h2v1h-2zM26 14h6v1h-6zM0 15h1v1h-1zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h3v1h-3zM26 15h2v1h-2zM29 15h2v1h-2zM32 15h1v1h-1zM0 16h2v1h-2zM3 16h2v1h-2zM6 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM13 16h2v1h-2zM16 16h2v1h-2zM19 16h2v1h-2zM22 16h2v1h-2zM25 16h1v1h-1zM27 16h3v1h-3zM1 17h1v1h-1zM9 17h3v1h-3zM13 17h2v1h-2zM16 17h2v1h-2zM19 17h3v1h-3zM23 17h1v1h-1zM26 17h1v1h-1zM29 17h4v1h-4zM2 18h2v1h-2zM5 18h3v1h-3zM9 18h3v1h-3zM15 18h3v1h-3zM22 18h1v1h-1zM26 18h1v1h-1zM30 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM10 19h5v1h-5zM16 19h3v1h-3zM20 19h3v1h-3zM24 19h1v1h-1zM26 19h5v1h-5zM32 19h1v1h-1zM2 20h1v1h-1zM5 20h7v1h-7zM13 20h4v1h-4zM19 20h1v1h-1zM22 20h1v1h-1zM24 20h2v1h-2zM28 20h1v1h-1zM0 21h3v1h-3zM8 21h2v1h-2zM14 21h2v1h-2zM17 21h2v1h-2zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM3 22h4v1h-4zM8 22h1v1h-1zM10 22h2v1h-2zM14 22h5v1h-5zM20 22h2v1h-2zM28 22h1v1h-1zM30 22h2v1h-2zM0 23h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM18 23h2v1h-2zM21 23h2v1h-2zM24 23h1v1h-1zM26 23h2v1h-2zM29 23h2v1h-2zM32 23h1v1h-1zM0 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM13 24h1v1h-1zM15 24h3v1h-3zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h5v1h-5zM8 25h2v1h-2zM11 25h2v1h-2zM16 25h1v1h-1zM18 25h3v1h-3zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h3v1h-3zM0 26h7v1h-7zM9 26h1v1h-1zM12 26h1v1h-1zM15 26h1v1h-1zM18 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h3v1h-3zM12 28h1v1h-1zM14 28h2v1h-2zM18 28h2v1h-2zM24 28h5v1h-5zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h3v1h-3zM12 29h1v1h-1zM14 29h3v1h-3zM19 29h2v1h-2zM22 29h2v1h-2zM25 29h1v1h-1zM27 29h2v1h-2zM30 29h3v1h-3zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h5v1h-5zM14 30h1v1h-1zM17 30h1v1h-1zM21 30h2v1h-2zM24 30h1v1h-1zM26 30h1v1h-1zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM10 31h5v1h-5zM16 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM25 31h2v1h-2zM28 31h1v1h-1zM30 31h1v1h-1zM0 32h7v1h-7zM8 32h7v1h-7zM17 32h1v1h-1zM20 32h1v1h-1zM22 32h3v1h-3zM26 32h1v1h-1zM28 32h2v1h-2zM31 32h1v1h-1z" fill="#0b1020"/></svg></div>
+      <div class="scan" data-i18n="scan"></div>
+      <div class="addr" id="addr-btc" onclick="copyAddr('btc')" title="Copy">bc1qc8talzlt59czgfwuzrqr6qpc3r8jnam6fagn2k</div>
+      <button class="copy" id="btn-btc" onclick="copyAddr('btc')" data-i18n="copy"></button>
+      <a class="open" href="bitcoin:bc1qc8talzlt59czgfwuzrqr6qpc3r8jnam6fagn2k" data-i18n="open"></a>
+    </section>
+
+    <!-- Lightning -->
+    <section class="card" style="--ac:#ffd60a">
+      <div class="head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ffd60a"/><path d="M18.5 4L9 18h6l-1.5 10L23 13h-6z" fill="#1a1a1a"/></svg>
+        <div><div class="name">Lightning</div><div class="net" data-i18n="net_ln"></div></div>
+        <span class="tick">LN</span>
+      </div>
+      <div class="qr" role="img" aria-label="Lightning QR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM8 0h2v1h-2zM15 0h2v1h-2zM19 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h3v1h-3zM14 1h2v1h-2zM17 1h2v1h-2zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM12 2h4v1h-4zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h2v1h-2zM16 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h5v1h-5zM17 4h1v1h-1zM19 4h2v1h-2zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h3v1h-3zM12 7h3v1h-3zM17 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM11 8h4v1h-4zM16 8h5v1h-5zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h2v1h-2zM2 9h1v1h-1zM4 9h1v1h-1zM7 9h2v1h-2zM12 9h1v1h-1zM15 9h2v1h-2zM18 9h2v1h-2zM22 9h3v1h-3zM26 9h3v1h-3zM3 10h1v1h-1zM6 10h3v1h-3zM10 10h2v1h-2zM14 10h2v1h-2zM24 10h1v1h-1zM26 10h2v1h-2zM1 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM13 11h3v1h-3zM18 11h1v1h-1zM20 11h1v1h-1zM23 11h2v1h-2zM27 11h1v1h-1zM0 12h1v1h-1zM2 12h5v1h-5zM10 12h2v1h-2zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h2v1h-2zM1 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h3v1h-3zM12 13h2v1h-2zM17 13h1v1h-1zM19 13h2v1h-2zM22 13h1v1h-1zM25 13h2v1h-2zM28 13h1v1h-1zM2 14h7v1h-7zM10 14h2v1h-2zM14 14h1v1h-1zM16 14h1v1h-1zM19 14h3v1h-3zM25 14h1v1h-1zM27 14h2v1h-2zM0 15h1v1h-1zM3 15h1v1h-1zM7 15h3v1h-3zM11 15h3v1h-3zM15 15h1v1h-1zM20 15h6v1h-6zM3 16h7v1h-7zM12 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM20 16h2v1h-2zM24 16h1v1h-1zM28 16h1v1h-1zM1 17h2v1h-2zM5 17h1v1h-1zM10 17h4v1h-4zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM26 17h1v1h-1zM0 18h1v1h-1zM2 18h2v1h-2zM6 18h2v1h-2zM9 18h1v1h-1zM11 18h2v1h-2zM15 18h4v1h-4zM20 18h2v1h-2zM26 18h1v1h-1zM4 19h2v1h-2zM7 19h1v1h-1zM11 19h1v1h-1zM15 19h1v1h-1zM17 19h3v1h-3zM22 19h5v1h-5zM1 20h1v1h-1zM5 20h2v1h-2zM8 20h1v1h-1zM11 20h3v1h-3zM17 20h11v1h-11zM8 21h2v1h-2zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM8 22h2v1h-2zM11 22h1v1h-1zM13 22h1v1h-1zM16 22h5v1h-5zM22 22h1v1h-1zM24 22h4v1h-4zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h2v1h-2zM12 24h1v1h-1zM14 24h2v1h-2zM17 24h2v1h-2zM20 24h5v1h-5zM26 24h2v1h-2zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h5v1h-5zM14 25h3v1h-3zM20 25h2v1h-2zM24 25h2v1h-2zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h2v1h-2zM11 26h1v1h-1zM17 26h2v1h-2zM25 26h2v1h-2zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM18 27h1v1h-1zM20 27h2v1h-2zM23 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h2v1h-2zM14 28h1v1h-1zM18 28h4v1h-4zM27 28h1v1h-1z" fill="#0b1020"/></svg></div>
+      <div class="scan" data-i18n="scan"></div>
+      <div class="addr" id="addr-ln" onclick="copyAddr('ln')" title="Copy">tornbadge7674@cake.cash</div>
+      <button class="copy" id="btn-ln" onclick="copyAddr('ln')" data-i18n="copy"></button>
+      <a class="open" href="lightning:tornbadge7674@cake.cash" data-i18n="open"></a>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="warn" data-i18n="warn"></div>
+    <p data-i18n="safe"></p>
+    <p>🐺 FenrirHunger · <span data-i18n="hosted"></span></p>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const I18N = {
+  ru: {
+    title: "FenrirHunger — поддержать канал",
+    sub: "Поддержать канал криптовалютой",
+    hint: "Выбери монету, скопируй адрес или отсканируй QR-код",
+    net_eth: "Сеть: Ethereum (ERC-20)",
+    net_xmr: "Сеть: Monero",
+    net_btc: "Сеть: Bitcoin (on-chain)",
+    net_ln: "Lightning-адрес — работает как email",
+    scan: "Отсканируй кошельком",
+    copy: "Копировать адрес",
+    copied: "Скопировано ✓",
+    open: "Открыть в кошельке ↗",
+    warn: "⚠️ Перед отправкой сверь адрес — хотя бы первые и последние 6 символов.",
+    safe: "Это адреса только для получения. Никогда и никому не сообщай свою seed-фразу.",
+    hosted: "работает на GitHub Pages",
+    toast: "Адрес скопирован",
+    fail: "Не удалось скопировать — выдели адрес вручную"
+  },
+  en: {
+    title: "FenrirHunger — support the channel",
+    sub: "Support the channel with crypto",
+    hint: "Pick a coin, copy the address or scan the QR code",
+    net_eth: "Network: Ethereum (ERC-20)",
+    net_xmr: "Network: Monero",
+    net_btc: "Network: Bitcoin (on-chain)",
+    net_ln: "Lightning address — works like email",
+    scan: "Scan with your wallet",
+    copy: "Copy address",
+    copied: "Copied ✓",
+    open: "Open in wallet ↗",
+    warn: "⚠️ Verify the address before sending — at least the first and last 6 characters.",
+    safe: "These are receive-only addresses. Never share your seed phrase with anyone.",
+    hosted: "hosted on GitHub Pages",
+    toast: "Address copied",
+    fail: "Copy failed — select the address manually"
+  }
+};
+
+let lang = "ru";
+try {
+  lang = localStorage.getItem("lang") ||
+         ((navigator.language || "ru").toLowerCase().startsWith("ru") ? "ru" : "en");
+} catch (e) {}
+
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  document.documentElement.lang = l;
+  document.title = I18N[l].title;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = I18N[l][el.dataset.i18n] || "";
+  });
+  document.getElementById("lang-ru").classList.toggle("on", l === "ru");
+  document.getElementById("lang-en").classList.toggle("on", l === "en");
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+async function copyAddr(key) {
+  const text = document.getElementById("addr-" + key).textContent.trim();
+  const btn = document.getElementById("btn-" + key);
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    ok = true;
+  } catch (e) {
+    // fallback for older browsers / restricted contexts
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand("copy");
+      ta.remove();
+    } catch (e2) {}
+  }
+  if (ok) {
+    btn.textContent = I18N[lang].copied;
+    btn.classList.add("done");
+    toast(I18N[lang].toast);
+    setTimeout(() => { btn.textContent = I18N[lang].copy; btn.classList.remove("done"); }, 1600);
+  } else {
+    toast(I18N[lang].fail);
+  }
+}
+
+setLang(lang);
+</script>
+</body>
+</html>
